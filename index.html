@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrçaFácil Serviços — Peça seu orçamento direto no WhatsApp</title>
+  <meta name="description" content="Peça seu orçamento de serviços em menos de 1 minuto. Preencha o formulário e envie direto para o WhatsApp do profissional — sem cadastro e sem complicação." />
+  <meta name="theme-color" content="#059669" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M36 10 19 36h11l-3 18 18-27H33z' fill='white'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) — conforme PLAN.md -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: { 700: '#1e293b', 800: '#111c2e', 900: '#0b1220' },
+            brand: {
+              50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0', 300: '#6ee7b7', 400: '#34d399',
+              500: '#10b981', 600: '#059669', 700: '#047857', 800: '#065f46', 900: '#064e3b'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="min-h-screen bg-[#f6f8fa] font-sans text-slate-700 antialiased">
+  <a href="#orcamento" class="skip-link">Ir para o formulário de orçamento</a>
+
+  <!-- ============================ HEADER ============================ -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <a href="#inicio" class="flex min-w-0 items-center gap-2.5" data-brand-home data-brand-suffix=" — voltar ao início" aria-label="OrçaFácil Serviços — voltar ao início">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-600 text-white shadow-lg shadow-brand-600/25">
+          <i data-lucide="zap" class="h-5 w-5"></i>
+        </span>
+        <span class="brand-name text-lg font-extrabold tracking-tight text-ink-900" data-brand-name>OrçaFácil Serviços</span>
+      </a>
+
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Navegação principal">
+        <a href="#servicos" class="nav-link">Serviços</a>
+        <a href="#como-funciona" class="nav-link">Como funciona</a>
+        <a href="#painel" class="nav-link" data-nav-painel>
+          <i data-lucide="layout-dashboard" class="h-4 w-4"></i> Painel
+        </a>
+      </nav>
+
+      <div class="hidden md:block">
+        <a href="#orcamento" class="btn btn-primary btn-sm">
+          Pedir orçamento <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </a>
+      </div>
+
+      <button id="btn-menu" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-ink-900 transition hover:bg-slate-50 md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu de navegação">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 pb-4 pt-2 md:hidden">
+      <nav class="flex flex-col" aria-label="Navegação móvel">
+        <a href="#servicos" class="mobile-link">Serviços</a>
+        <a href="#como-funciona" class="mobile-link">Como funciona</a>
+        <a href="#painel" class="mobile-link">
+          <i data-lucide="layout-dashboard" class="h-4 w-4"></i> Painel do prestador
+        </a>
+        <a href="#orcamento" class="btn btn-primary mt-3 w-full">Pedir orçamento <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================ SITE (landing + formulário) ============================ -->
+  <main id="view-site">
+
+    <!-- HERO -->
+    <section id="inicio" class="relative overflow-hidden">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:px-8 lg:pb-24 lg:pt-20">
+        <div class="text-center lg:text-left">
+          <span class="eyebrow mx-auto lg:mx-0">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Orçamento online, resposta no WhatsApp
+          </span>
+
+          <h1 class="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-ink-900 sm:text-5xl lg:text-[3.35rem]">
+            Peça seu orçamento em <span class="text-brand-600">1 minuto</span>, direto no WhatsApp.
+          </h1>
+
+          <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg lg:mx-0">
+            Precisa de um eletricista, pintor ou montador? Conte o que você precisa, escolha o prazo e envie sua solicitação. Ela vai direto para o WhatsApp do profissional, que recebe tudo organizado e responde rapidinho — sem cadastro e sem enrolação.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+            <a href="#orcamento" class="btn btn-primary btn-lg">
+              Solicitar orçamento grátis <i data-lucide="arrow-right" class="h-5 w-5"></i>
+            </a>
+            <a href="#como-funciona" class="btn btn-ghost btn-lg">
+              <i data-lucide="play-circle" class="h-5 w-5 text-brand-600"></i> Ver como funciona
+            </a>
+          </div>
+
+          <ul class="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium text-slate-600 lg:justify-start">
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="h-4 w-4 text-brand-600"></i> 100% gratuito</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="h-4 w-4 text-brand-600"></i> Sem cadastro</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="h-4 w-4 text-brand-600"></i> Sem compromisso</li>
+          </ul>
+        </div>
+
+        <!-- Visual: prévia da solicitação -->
+        <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+          <div class="hero-blob" aria-hidden="true"></div>
+
+          <div class="hero-card relative mx-auto max-w-md" aria-hidden="true">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
+              <div class="flex items-center gap-3">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 text-white">
+                  <i data-lucide="clipboard-list" class="h-5 w-5"></i>
+                </span>
+                <div>
+                  <p class="text-sm font-bold text-ink-900">Nova solicitação de orçamento</p>
+                  <p class="text-xs text-slate-500">Mensagem pronta para envio</p>
+                </div>
+              </div>
+              <span class="badge badge-pendente">Pendente</span>
+            </div>
+
+            <dl class="mt-4 space-y-3 text-sm">
+              <div class="flex items-center gap-3">
+                <span class="hero-row-icon"><i data-lucide="user" class="h-4 w-4"></i></span>
+                <div class="min-w-0"><dt class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Cliente</dt><dd class="font-semibold text-ink-900">Mariana Souza</dd></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="hero-row-icon"><i data-lucide="wrench" class="h-4 w-4"></i></span>
+                <div class="min-w-0"><dt class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Serviço</dt><dd class="font-semibold text-ink-900">Pintura</dd></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="hero-row-icon"><i data-lucide="map-pin" class="h-4 w-4"></i></span>
+                <div class="min-w-0"><dt class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Local</dt><dd class="font-semibold text-ink-900">Centro — São Paulo/SP</dd></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="hero-row-icon"><i data-lucide="clock" class="h-4 w-4"></i></span>
+                <div class="min-w-0"><dt class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Prazo</dt><dd class="font-semibold text-ink-900">Nesta semana</dd></div>
+              </div>
+            </dl>
+
+            <div class="mt-4 rounded-2xl rounded-tl-md bg-[#dcf8c6] p-4 text-sm leading-relaxed text-emerald-950 shadow-sm">
+              <p><span class="font-bold">Descrição:</span> Preciso pintar a sala e o corredor do apartamento. As paredes estão com a pintura antiga e bem claras.</p>
+              <p class="mt-2 flex items-center justify-end gap-1 text-[11px] font-medium text-emerald-800/70">09:41 <i data-lucide="check-check" class="h-3.5 w-3.5"></i></p>
+            </div>
+
+            <div class="mt-4 flex items-center justify-center gap-2 rounded-xl bg-brand-50 px-4 py-3 text-sm font-bold text-brand-800">
+              <i data-lucide="send" class="h-4 w-4"></i> Enviar no WhatsApp
+            </div>
+          </div>
+
+          <div class="float-badge -top-4 right-0 sm:-right-3">
+            <span class="grid h-7 w-7 place-items-center rounded-full bg-brand-100 text-brand-700"><i data-lucide="send" class="h-4 w-4"></i></span>
+            Direto no WhatsApp
+          </div>
+          <div class="float-badge -bottom-5 left-0 sm:-left-4">
+            <span class="grid h-7 w-7 place-items-center rounded-full bg-amber-100 text-amber-700"><i data-lucide="message-circle" class="h-4 w-4"></i></span>
+            Resposta rápida
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA DE CONFIANÇA -->
+    <section class="border-y border-slate-200/80 bg-white" aria-label="Vantagens">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 gap-x-6 gap-y-6 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div class="trust-item">
+          <span class="trust-icon"><i data-lucide="message-circle" class="h-5 w-5"></i></span>
+          <div><h3 class="trust-title">Atendimento direto</h3><p class="trust-text">Sua solicitação vai direto para o WhatsApp do profissional, sem intermediários.</p></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon"><i data-lucide="user-check" class="h-5 w-5"></i></span>
+          <div><h3 class="trust-title">Sem cadastro</h3><p class="trust-text">Não precisa criar conta nem senha.</p></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon"><i data-lucide="shield-check" class="h-5 w-5"></i></span>
+          <div><h3 class="trust-title">Sem compromisso</h3><p class="trust-text">Receba o orçamento e decida com calma.</p></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon"><i data-lucide="list-checks" class="h-5 w-5"></i></span>
+          <div><h3 class="trust-title">Tudo organizado</h3><p class="trust-text">Sua solicitação chega completa e detalhada.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="section-pad scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="eyebrow">Serviços atendidos</span>
+          <h2 class="section-title mt-4">Do reparo rápido à pequena reforma.</h2>
+          <p class="section-subtitle">Escolha o serviço que você precisa e já comece sua solicitação com um toque.</p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+          <button type="button" class="service-card" data-categoria="Elétrica">
+            <span class="service-icon"><i data-lucide="zap" class="h-5 w-5"></i></span>
+            <span class="service-name">Elétrica</span>
+            <span class="service-desc">Tomadas, chuveiro, disjuntor e iluminação.</span>
+            <span class="service-cta">Solicitar orçamento <i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+          </button>
+          <button type="button" class="service-card" data-categoria="Hidráulica">
+            <span class="service-icon"><i data-lucide="droplet" class="h-5 w-5"></i></span>
+            <span class="service-name">Hidráulica</span>
+            <span class="service-desc">Vazamentos, torneiras, desentupimento e caixa d'água.</span>
+            <span class="service-cta">Solicitar orçamento <i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+          </button>
+          <button type="button" class="service-card" data-categoria="Pintura">
+            <span class="service-icon"><i data-lucide="paint-roller" class="h-5 w-5"></i></span>
+            <span class="service-name">Pintura</span>
+            <span class="service-desc">Paredes, teto, fachada e acabamento fino.</span>
+            <span class="service-cta">Solicitar orçamento <i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+          </button>
+          <button type="button" class="service-card" data-categoria="Montagem de móveis">
+            <span class="service-icon"><i data-lucide="hammer" class="h-5 w-5"></i></span>
+            <span class="service-name">Montagem de móveis</span>
+            <span class="service-desc">Guarda-roupa, cômoda, cama e prateleiras.</span>
+            <span class="service-cta">Solicitar orçamento <i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+          </button>
+          <button type="button" class="service-card" data-categoria="Pequenas reformas">
+            <span class="service-icon"><i data-lucide="hard-hat" class="h-5 w-5"></i></span>
+            <span class="service-name">Pequenas reformas</span>
+            <span class="service-desc">Gesso, pisos, revestimentos e reparos gerais.</span>
+            <span class="service-cta">Solicitar orçamento <i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+          </button>
+          <button type="button" class="service-card" data-categoria="Limpeza">
+            <span class="service-icon"><i data-lucide="sparkles" class="h-5 w-5"></i></span>
+            <span class="service-name">Limpeza</span>
+            <span class="service-desc">Pós-obra, limpeza pesada e organização de ambientes.</span>
+            <span class="service-cta">Solicitar orçamento <i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+          </button>
+          <button type="button" class="service-card" data-categoria="Jardinagem">
+            <span class="service-icon"><i data-lucide="leaf" class="h-5 w-5"></i></span>
+            <span class="service-name">Jardinagem</span>
+            <span class="service-desc">Poda, corte de grama e manutenção de jardim.</span>
+            <span class="service-cta">Solicitar orçamento <i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+          </button>
+          <button type="button" class="service-card" data-categoria="Ar-condicionado">
+            <span class="service-icon"><i data-lucide="snowflake" class="h-5 w-5"></i></span>
+            <span class="service-name">Ar-condicionado</span>
+            <span class="service-desc">Instalação, limpeza e manutenção preventiva.</span>
+            <span class="service-cta">Solicitar orçamento <i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+          </button>
+        </div>
+
+        <p class="mt-6 text-center text-sm text-slate-500">
+          Não encontrou seu serviço? <a href="#orcamento" class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800">Descreva o que precisa no formulário</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="section-pad relative scroll-mt-20 overflow-hidden bg-ink-900 text-slate-300">
+      <div class="dark-grid" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="eyebrow-dark">Como funciona</span>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Três passos. Nenhuma burocracia.</h2>
+          <p class="mt-4 text-base leading-relaxed text-slate-400">Do primeiro contato ao orçamento, tudo acontece de forma simples e transparente.</p>
+        </div>
+
+        <ol class="mt-12 grid gap-5 md:grid-cols-3" data-reveal>
+          <li class="step-card">
+            <div class="flex items-center justify-between">
+              <span class="step-num">01</span>
+              <span class="step-icon"><i data-lucide="clipboard-list" class="h-5 w-5"></i></span>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-white">Preencha a solicitação</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Conte o serviço, o bairro e o prazo. Leva menos de um minuto e você não precisa criar conta.</p>
+          </li>
+          <li class="step-card">
+            <div class="flex items-center justify-between">
+              <span class="step-num">02</span>
+              <span class="step-icon"><i data-lucide="message-circle" class="h-5 w-5"></i></span>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-white">Envie pelo WhatsApp</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">A mensagem é montada automaticamente, com todos os detalhes, e abre no seu WhatsApp pronta para enviar direto para o profissional.</p>
+          </li>
+          <li class="step-card">
+            <div class="flex items-center justify-between">
+              <span class="step-num">03</span>
+              <span class="step-icon"><i data-lucide="badge-check" class="h-5 w-5"></i></span>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-white">Receba o orçamento</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">O profissional recebe sua mensagem no WhatsApp, avalia os detalhes e combina valor e visita diretamente com você.</p>
+          </li>
+        </ol>
+
+        <div class="mt-10 text-center" data-reveal>
+          <a href="#orcamento" class="btn btn-whatsapp btn-lg">
+            Começar agora — é grátis <i data-lucide="arrow-right" class="h-5 w-5"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULÁRIO DE ORÇAMENTO -->
+    <section id="orcamento" class="section-pad scroll-mt-20">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12 lg:px-8">
+        <div data-reveal>
+          <span class="eyebrow">Solicite seu orçamento</span>
+          <h2 class="section-title mt-4 text-left">Conte o que você precisa. O profissional recebe no WhatsApp.</h2>
+          <p class="mt-4 text-base leading-relaxed text-slate-600">
+            Preencha os campos abaixo com atenção. Ao enviar, o WhatsApp do profissional abre em uma nova aba com sua mensagem já organizada. Quanto mais detalhes, mais preciso será o seu orçamento.
+          </p>
+
+          <ul class="mt-6 space-y-3.5 text-sm text-slate-700">
+            <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i><span>Mensagem pronta para enviar direto ao WhatsApp do profissional</span></li>
+            <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i><span>O painel local guarda o histórico apenas neste dispositivo</span></li>
+            <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i><span>Sem cadastro, sem senha e sem pagamento</span></li>
+            <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i><span>Resposta direta do profissional pelo WhatsApp</span></li>
+          </ul>
+
+          <div id="direct-wa-card" class="mt-8 rounded-2xl border border-brand-200 bg-brand-50/70 p-5" hidden>
+            <div class="flex items-start gap-3">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-brand-700 shadow-sm"><i data-lucide="message-circle" class="h-5 w-5"></i></span>
+              <div class="min-w-0">
+                <h3 class="text-sm font-bold text-ink-900">Prefere falar direto?</h3>
+                <p class="mt-1 text-sm text-slate-600">Chame o profissional no WhatsApp para tirar dúvidas antes de pedir o orçamento.</p>
+                <a id="direct-wa-link" href="#" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800">
+                  Abrir conversa no WhatsApp <i data-lucide="external-link" class="h-4 w-4"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card do formulário -->
+        <div class="card relative p-5 sm:p-8" data-reveal>
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-xl font-extrabold tracking-tight text-ink-900">Formulário de orçamento</h3>
+              <p class="mt-1 text-sm text-slate-500">Campos marcados com <span class="font-bold text-rose-600">*</span> são obrigatórios.</p>
+            </div>
+            <span class="hidden shrink-0 items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 sm:inline-flex">
+              <i data-lucide="timer" class="h-3.5 w-3.5"></i> ~1 min
+            </span>
+          </div>
+
+          <form id="quote-form" class="mt-6 space-y-5" novalidate autocomplete="on">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <!-- Nome -->
+              <div class="field">
+                <label for="nome" class="field-label">Nome completo <span class="req" aria-hidden="true">*</span></label>
+                <div class="input-wrap">
+                  <i data-lucide="user" class="input-icon"></i>
+                  <input id="nome" name="nome" type="text" class="input" placeholder="Ex.: Maria Silva" autocomplete="name" maxlength="80" required aria-describedby="erro-nome" />
+                </div>
+                <p class="field-error" id="erro-nome" role="alert" hidden></p>
+              </div>
+
+              <!-- WhatsApp do cliente -->
+              <div class="field">
+                <label for="whatsapp" class="field-label">Seu WhatsApp <span class="req" aria-hidden="true">*</span></label>
+                <div class="input-wrap">
+                  <i data-lucide="phone" class="input-icon"></i>
+                  <input id="whatsapp" name="whatsapp" type="tel" class="input" placeholder="(11) 99999-0000" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="erro-whatsapp" />
+                </div>
+                <p class="field-error" id="erro-whatsapp" role="alert" hidden></p>
+              </div>
+
+              <!-- Categoria -->
+              <div class="field">
+                <label for="categoria" class="field-label">Categoria do serviço <span class="req" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <i data-lucide="wrench" class="input-icon"></i>
+                  <select id="categoria" name="categoria" class="input select" required aria-describedby="erro-categoria">
+                    <option value="" selected disabled>Selecione o serviço</option>
+                    <option value="Elétrica">Elétrica</option>
+                    <option value="Hidráulica">Hidráulica</option>
+                    <option value="Pintura">Pintura</option>
+                    <option value="Montagem de móveis">Montagem de móveis</option>
+                    <option value="Pequenas reformas">Pequenas reformas</option>
+                    <option value="Limpeza">Limpeza</option>
+                    <option value="Jardinagem">Jardinagem</option>
+                    <option value="Ar-condicionado">Ar-condicionado</option>
+                    <option value="Outros">Outros</option>
+                  </select>
+                  <i data-lucide="chevron-down" class="select-chevron"></i>
+                </div>
+                <p class="field-error" id="erro-categoria" role="alert" hidden></p>
+              </div>
+
+              <!-- Prazo / urgência -->
+              <div class="field">
+                <label for="prazo" class="field-label">Prazo / urgência <span class="req" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <i data-lucide="calendar-clock" class="input-icon"></i>
+                  <select id="prazo" name="prazo" class="input select" required aria-describedby="erro-prazo">
+                    <option value="" selected disabled>Quando precisa?</option>
+                    <option value="urgente">Urgente (hoje ou amanhã)</option>
+                    <option value="semana">Nesta semana</option>
+                    <option value="quinzena">Nas próximas 2 semanas</option>
+                    <option value="flexivel">Sem pressa / flexível</option>
+                  </select>
+                  <i data-lucide="chevron-down" class="select-chevron"></i>
+                </div>
+                <p class="field-error" id="erro-prazo" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <!-- Bairro / cidade -->
+            <div class="field">
+              <label for="local" class="field-label">Bairro / cidade <span class="req" aria-hidden="true">*</span></label>
+              <div class="input-wrap">
+                <i data-lucide="map-pin" class="input-icon"></i>
+                <input id="local" name="local" type="text" class="input" placeholder="Ex.: Centro, São Paulo - SP" autocomplete="address-level2" maxlength="100" required aria-describedby="erro-local" />
+              </div>
+              <p class="field-error" id="erro-local" role="alert" hidden></p>
+            </div>
+
+            <!-- Descrição -->
+            <div class="field">
+              <div class="flex items-center justify-between gap-3">
+                <label for="descricao" class="field-label">Descrição do serviço <span class="req" aria-hidden="true">*</span></label>
+                <span id="descricao-count" class="text-xs font-medium text-slate-400" aria-hidden="true">0/600</span>
+              </div>
+              <textarea id="descricao" name="descricao" class="textarea" rows="5" maxlength="600" placeholder="Descreva o que precisa: ambiente, tamanho, quantidade de peças, se já tem material, etc." required aria-describedby="erro-descricao dica-descricao"></textarea>
+              <p id="dica-descricao" class="text-xs text-slate-500">Mínimo de 10 caracteres. Evite incluir dados sensíveis como documentos ou senhas.</p>
+              <p class="field-error" id="erro-descricao" role="alert" hidden></p>
+            </div>
+
+            <button type="submit" id="btn-submit" class="btn btn-whatsapp btn-lg w-full">
+              <i data-lucide="send" class="h-5 w-5"></i> Enviar solicitação pelo WhatsApp
+            </button>
+
+            <p class="flex items-start justify-center gap-2 text-center text-xs leading-relaxed text-slate-500">
+              <i data-lucide="lock" class="mt-0.5 h-3.5 w-3.5 shrink-0"></i>
+              Ao enviar, o WhatsApp do profissional abre em uma nova aba com sua mensagem já preenchida — você só confirma o envio. O painel local guarda o histórico apenas neste dispositivo.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ PAINEL DO PRESTADOR ============================ -->
+  <main id="view-painel" hidden>
+    <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <a href="#inicio" class="back-link"><i data-lucide="arrow-left" class="h-4 w-4"></i> Voltar ao site</a>
+          <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">Painel do prestador</h1>
+          <p class="mt-1.5 max-w-2xl text-sm text-slate-600 sm:text-base">Histórico das solicitações registradas neste dispositivo. Acompanhe o status, cadastre pedidos manualmente pelo formulário, exporte backups e ajuste o WhatsApp que recebe os pedidos.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btn-export-csv" class="btn btn-outline btn-sm"><i data-lucide="file-spreadsheet" class="h-4 w-4"></i> Exportar CSV</button>
+          <button type="button" id="btn-export-json" class="btn btn-outline btn-sm"><i data-lucide="download" class="h-4 w-4"></i> Exportar JSON</button>
+          <label class="btn btn-outline btn-sm cursor-pointer" for="input-import">
+            <i data-lucide="upload" class="h-4 w-4"></i> Importar backup
+            <input id="input-import" type="file" accept="application/json,.json" class="sr-only" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Configuração do prestador (WhatsApp de destino + nome da empresa) -->
+      <div id="config-card" class="card mt-6 p-5 sm:p-6">
+        <div class="flex flex-col gap-4">
+          <div class="max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="icon-chip"><i data-lucide="settings" class="h-4 w-4"></i></span>
+              <h2 class="text-base font-bold text-ink-900">Configuração do prestador</h2>
+              <span id="config-status" class="badge badge-neutral">Número de exemplo</span>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+              Defina o WhatsApp que recebe as solicitações dos clientes e o nome da empresa exibido no site. Ao salvar, os dados ficam gravados apenas neste navegador e passam a valer mesmo sem parâmetros na URL.
+            </p>
+            <p class="mt-2 text-xs leading-relaxed text-slate-500">
+              White-label por link: <code class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">?w=NÚMERO&amp;empresa=NOME</code>
+              — ex.: <code class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">?w=5511987654321&amp;empresa=Minha%20Empresa</code>
+            </p>
+          </div>
+
+          <form id="config-form" class="config-form" novalidate>
+            <div class="field">
+              <label for="config-whatsapp" class="field-label">WhatsApp do prestador</label>
+              <div class="input-wrap">
+                <i data-lucide="phone" class="input-icon"></i>
+                <input id="config-whatsapp" name="config-whatsapp" type="tel" class="input" placeholder="(11) 99999-0000" inputmode="tel" autocomplete="tel" maxlength="20" aria-label="WhatsApp do prestador" aria-describedby="config-error" />
+              </div>
+              <p id="config-error" class="field-error" role="alert" hidden></p>
+            </div>
+            <div class="field">
+              <label for="config-empresa" class="field-label">Nome da empresa</label>
+              <div class="input-wrap">
+                <i data-lucide="store" class="input-icon"></i>
+                <input id="config-empresa" name="config-empresa" type="text" class="input" placeholder="Ex.: OrçaFácil Serviços" autocomplete="organization" maxlength="80" aria-label="Nome da empresa" aria-describedby="config-hint" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary shrink-0"><i data-lucide="save" class="h-4 w-4"></i> Salvar configuração</button>
+          </form>
+          <p id="config-hint" class="text-xs leading-relaxed text-slate-500" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- Estatísticas -->
+      <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" id="stats-grid" aria-label="Resumo das solicitações"></div>
+
+      <!-- Filtros e busca -->
+      <div class="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="filter-tabs" role="group" aria-label="Filtrar solicitações por status">
+          <button type="button" class="filter-tab is-active" data-filter="todas" aria-pressed="true">Todas <span class="count" data-count="todas">0</span></button>
+          <button type="button" class="filter-tab" data-filter="pendente" aria-pressed="false">Pendentes <span class="count" data-count="pendente">0</span></button>
+          <button type="button" class="filter-tab" data-filter="orcado" aria-pressed="false">Orçados <span class="count" data-count="orcado">0</span></button>
+          <button type="button" class="filter-tab" data-filter="fechado" aria-pressed="false">Fechados <span class="count" data-count="fechado">0</span></button>
+        </div>
+        <div class="relative w-full lg:w-80">
+          <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+          <input id="search-input" type="search" class="input pl-10" placeholder="Buscar por nome, bairro ou serviço" aria-label="Buscar solicitações" maxlength="80" />
+        </div>
+      </div>
+
+      <!-- Lista de solicitações -->
+      <div id="requests-list" class="mt-5 space-y-4" aria-live="polite"></div>
+
+      <p class="mt-8 flex items-start gap-2 text-xs leading-relaxed text-slate-500">
+        <i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0"></i>
+        Este painel é um histórico local: os dados ficam salvos apenas neste navegador (LocalStorage) e não são enviados a nenhum servidor. Os pedidos dos clientes chegam diretamente ao WhatsApp configurado. Exporte um backup com frequência para não perder o histórico.
+      </p>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
+      <div>
+        <a href="#inicio" class="flex min-w-0 items-center gap-2.5" data-brand-home data-brand-suffix=" — início" aria-label="OrçaFácil Serviços — início">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-600 text-white"><i data-lucide="zap" class="h-5 w-5"></i></span>
+          <span class="brand-name text-lg font-extrabold tracking-tight text-ink-900" data-brand-name>OrçaFácil Serviços</span>
+        </a>
+        <p class="mt-3 max-w-sm text-sm leading-relaxed text-slate-600">A forma mais simples de pequenos prestadores receberem pedidos de orçamento organizados pelo WhatsApp.</p>
+      </div>
+      <div>
+        <h3 class="text-sm font-bold text-ink-900">Navegação</h3>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="#servicos" class="footer-link">Serviços atendidos</a></li>
+          <li><a href="#como-funciona" class="footer-link">Como funciona</a></li>
+          <li><a href="#orcamento" class="footer-link">Solicitar orçamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-sm font-bold text-ink-900">Para o prestador</h3>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="#painel" class="footer-link">Painel de solicitações</a></li>
+          <li><a href="#painel" class="footer-link">Configurar WhatsApp</a></li>
+          <li><a href="#painel" class="footer-link">Exportar backup (CSV/JSON)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-200">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+        <p>© <span id="ano-atual">2026</span> <span data-brand-name>OrçaFácil Serviços</span>. Todos os direitos reservados.</p>
+        <p>Feito para pequenos prestadores de serviços.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================ MODAL ============================ -->
+  <div id="modal-root" class="modal-backdrop" hidden>
+    <div id="modal-panel" class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fechar janela">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ============================ TOASTS ============================ -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Lucide Icons + lógica da aplicação -->
+  <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
