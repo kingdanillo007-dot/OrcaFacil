@@ -468,6 +468,7 @@
         </div>
       </div>
 
+      <!-- Card de configuração atual existente ... -->
       <!-- Configuração do prestador (WhatsApp de destino + nome da empresa) -->
       <div id="config-card" class="card mt-6 p-5 sm:p-6">
         <div class="flex flex-col gap-4">
@@ -479,10 +480,6 @@
             </div>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
               Defina o WhatsApp que recebe as solicitações dos clientes e o nome da empresa exibido no site. Ao salvar, os dados ficam gravados apenas neste navegador e passam a valer mesmo sem parâmetros na URL.
-            </p>
-            <p class="mt-2 text-xs leading-relaxed text-slate-500">
-              White-label por link: <code class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">?w=NÚMERO&amp;empresa=NOME</code>
-              — ex.: <code class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">?w=5511987654321&amp;empresa=Minha%20Empresa</code>
             </p>
           </div>
 
@@ -505,6 +502,73 @@
             <button type="submit" class="btn btn-primary shrink-0"><i data-lucide="save" class="h-4 w-4"></i> Salvar configuração</button>
           </form>
           <p id="config-hint" class="text-xs leading-relaxed text-slate-500" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- Gerador de Link & QR Code -->
+      <div id="white-label-card" class="card mt-6 p-5 sm:p-6">
+        <div class="flex flex-col gap-6 lg:flex-row">
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="icon-chip"><i data-lucide="qr-code" class="h-4 w-4"></i></span>
+              <h2 class="text-base font-bold text-ink-900">Meu Link & QR Code de Divulgação</h2>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+              Gere um link personalizado e um QR Code para divulgar seu OrçaFácil. Quando os clientes acessarem por este link, suas solicitações serão enviadas direto para o seu WhatsApp com o nome da sua empresa.
+            </p>
+
+            <form id="wl-generator-form" class="mt-5 space-y-4" novalidate>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="field">
+                  <label for="wl-empresa" class="field-label">Nome da Empresa / Profissional</label>
+                  <div class="input-wrap">
+                    <i data-lucide="store" class="input-icon"></i>
+                    <input id="wl-empresa" type="text" class="input" placeholder="Ex: Elétrica Silva" maxlength="80" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="wl-whatsapp" class="field-label">WhatsApp de recebimento</label>
+                  <div class="input-wrap">
+                    <i data-lucide="phone" class="input-icon"></i>
+                    <input id="wl-whatsapp" type="tel" class="input" placeholder="(11) 99999-0000" maxlength="20" />
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="wl-url-base" class="field-label">URL base do site</label>
+                <div class="input-wrap">
+                  <i data-lucide="globe" class="input-icon"></i>
+                  <input id="wl-url-base" type="url" class="input" placeholder="https://orcafacil.com.br" />
+                </div>
+                <p class="mt-1.5 text-[11px] text-slate-500">Preenchida automaticamente, mas editável para quando o site estiver hospedado.</p>
+              </div>
+              <button type="submit" class="btn btn-primary w-full sm:w-auto">
+                <i data-lucide="refresh-cw" class="h-4 w-4"></i> Gerar Link e QR Code
+              </button>
+            </form>
+
+            <div id="wl-result" class="mt-6 border-t border-slate-100 pt-6" hidden>
+              <label for="wl-generated-url" class="field-label">Seu link personalizado:</label>
+              <div class="flex flex-col gap-2 sm:flex-row">
+                <input id="wl-generated-url" type="text" class="input flex-1 bg-slate-50 font-mono text-xs" readonly />
+                <div class="flex gap-2">
+                  <button type="button" id="btn-wl-copy" class="btn btn-ghost flex-1 sm:flex-none" title="Copiar link">
+                    <i data-lucide="copy" class="h-4 w-4"></i> Copiar
+                  </button>
+                  <a id="btn-wl-test" href="#" target="_blank" rel="noopener" class="btn btn-outline flex-1 sm:flex-none">
+                    <i data-lucide="external-link" class="h-4 w-4"></i> Testar
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="wl-qr-container" class="flex flex-col items-center justify-center gap-4 rounded-2xl bg-slate-50 p-6 lg:min-w-[240px]" hidden>
+            <div id="wl-qrcode" class="overflow-hidden rounded-xl border-4 border-white bg-white shadow-sm"></div>
+            <button type="button" id="btn-wl-download-qr" class="btn btn-ghost btn-sm w-full">
+              <i data-lucide="download" class="h-4 w-4"></i> Baixar QR Code (PNG)
+            </button>
+          </div>
         </div>
       </div>
 
@@ -583,8 +647,9 @@
   <!-- ============================ TOASTS ============================ -->
   <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
 
-  <!-- Lucide Icons + lógica da aplicação -->
+  <!-- Lucide Icons + QRCode.js + lógica da aplicação -->
   <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

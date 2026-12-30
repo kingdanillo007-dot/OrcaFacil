@@ -751,6 +751,10 @@ select.input:has(option[value=""]:checked) {
 
 /* --------------------------- Badges, chips, stats ------------------------- */
 
+#wl-qrcode img {
+  display: block;
+}
+
 .badge {
   display: inline-flex;
   align-items: center;

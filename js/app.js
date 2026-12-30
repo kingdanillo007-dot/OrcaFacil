@@ -49,7 +49,8 @@
     linkConfig: { whatsappPrestador: '', nomeEmpresa: '' },
     filter: 'todas',
     search: '',
-    successMessage: ''
+    successMessage: '',
+    qrcode: null
   };
 
   /* ============================== Helpers DOM =============================== */
@@ -630,6 +631,7 @@
     $$('[data-brand-home]').forEach((link) => {
       link.setAttribute('aria-label', nome + (link.dataset.brandSuffix || ''));
     });
+    updateWLGeneratorDefaults();
   }
 
   function saveProviderConfig(whatsappPrestador, nomeEmpresa) {
@@ -1338,6 +1340,103 @@
     reader.readAsText(file, 'utf-8');
   }
 
+  /* ========================= Gerador White-Label ========================== */
+
+  function updateWLGeneratorDefaults() {
+    const config = getEffectiveConfig();
+    const wlEmpresa = $('#wl-empresa');
+    const wlWhatsapp = $('#wl-whatsapp');
+    const wlUrlBase = $('#wl-url-base');
+
+    if (wlEmpresa && !wlEmpresa.value) {
+      wlEmpresa.value = config.nomeEmpresa === CONFIG.nomeEmpresa ? '' : config.nomeEmpresa;
+    }
+    if (wlWhatsapp && !wlWhatsapp.value) {
+      const isExample = config.phoneSource === 'padrao';
+      wlWhatsapp.value = isExample ? '' : formatPhone(config.whatsappPrestador);
+    }
+    if (wlUrlBase && !wlUrlBase.value) {
+      try {
+        const url = new URL(window.location.href);
+        wlUrlBase.value = url.origin + url.pathname.replace(/\/+$/, '');
+      } catch (e) {
+        wlUrlBase.value = window.location.origin;
+      }
+    }
+  }
+
+  function generateWL() {
+    const wlEmpresa = $('#wl-empresa');
+    const wlWhatsapp = $('#wl-whatsapp');
+    const wlUrlBase = $('#wl-url-base');
+    const wlResult = $('#wl-result');
+    const wlGeneratedUrl = $('#wl-generated-url');
+    const wlQrContainer = $('#wl-qr-container');
+    const btnWlTest = $('#btn-wl-test');
+
+    if (!wlEmpresa || !wlWhatsapp || !wlUrlBase || !wlGeneratedUrl || !wlResult) return;
+
+    const empresa = sanitizeCompanyName(wlEmpresa.value);
+    const whatsapp = onlyDigits(wlWhatsapp.value);
+
+    if (!whatsapp || !isValidPhoneBR(whatsapp)) {
+      toast('Informe um WhatsApp válido para o gerador.', 'error');
+      wlWhatsapp.focus();
+      return;
+    }
+
+    let baseUrl = wlUrlBase.value.trim().replace(/\/+$/, '');
+    if (!baseUrl.startsWith('http')) baseUrl = 'https://' + baseUrl;
+
+    try {
+      const url = new URL(baseUrl);
+      url.searchParams.set('w', whatsapp);
+      if (empresa) url.searchParams.set('empresa', empresa);
+      
+      const finalUrl = url.toString();
+      wlGeneratedUrl.value = finalUrl;
+      wlResult.hidden = false;
+      
+      if (btnWlTest) btnWlTest.href = finalUrl;
+
+      // Gerar QR Code
+      const qrElement = $('#wl-qrcode');
+      if (qrElement && window.QRCode) {
+        qrElement.innerHTML = '';
+        state.qrcode = new window.QRCode(qrElement, {
+          text: finalUrl,
+          width: 180,
+          height: 180,
+          colorDark: '#111c2e',
+          colorLight: '#ffffff',
+          correctLevel: window.QRCode.CorrectLevel.H
+        });
+        if (wlQrContainer) wlQrContainer.hidden = false;
+      }
+
+      toast('Link e QR Code gerados!', 'success');
+    } catch (e) {
+      toast('URL base inválida.', 'error');
+      wlUrlBase.focus();
+    }
+  }
+
+  async function downloadQRCode() {
+    const qrImg = $('#wl-qrcode img');
+    if (!qrImg) return;
+
+    try {
+      const response = await fetch(qrImg.src);
+      const blob = await response.blob();
+      const config = getEffectiveConfig();
+      const name = sanitizeCompanyName($('#wl-empresa').value) || config.nomeEmpresa;
+      const filename = 'qrcode-orcafacil-' + normalizeText(name).replace(/\s+/g, '-') + '.png';
+      downloadFile(blob, filename, 'image/png');
+    } catch (e) {
+      toast('Não foi possível baixar o QR Code.', 'error');
+    }
+  }
+
   /* ============================ Navegação / roteador ======================== */
 
   function closeMenu() {
@@ -1376,6 +1475,7 @@
 
     if (showPainel) {
       renderDashboard();
+      updateWLGeneratorDefaults();
       window.scrollTo(0, 0);
       return;
     }
@@ -1564,6 +1664,38 @@
         handleImportFile(file);
         importInput.value = '';
       });
+    }
+
+    /* Gerador White-Label */
+    const wlForm = $('#wl-generator-form');
+    if (wlForm) {
+      wlForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        generateWL();
+      });
+    }
+
+    const wlWhatsapp = $('#wl-whatsapp');
+    if (wlWhatsapp) {
+      wlWhatsapp.addEventListener('input', () => {
+        wlWhatsapp.value = formatPhone(wlWhatsapp.value);
+      });
+    }
+
+    const btnWlCopy = $('#btn-wl-copy');
+    if (btnWlCopy) {
+      btnWlCopy.addEventListener('click', async () => {
+        const urlInput = $('#wl-generated-url');
+        if (urlInput) {
+          const ok = await copyText(urlInput.value);
+          toast(ok ? 'Link copiado!' : 'Erro ao copiar.', ok ? 'success' : 'error');
+        }
+      });
+    }
+
+    const btnWlDownload = $('#btn-wl-download-qr');
+    if (btnWlDownload) {
+      btnWlDownload.addEventListener('click', downloadQRCode);
     }
 
     /* Sincroniza entre abas do mesmo navegador */
