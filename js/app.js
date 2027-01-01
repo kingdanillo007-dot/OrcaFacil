@@ -645,6 +645,7 @@
     const saved = Store.saveSettings();
     if (saved) clearLinkParamsFromUrl();
     applyBrand();
+    resetWLGenerator();
     renderConfig();
     renderDashboard();
     return saved;
@@ -700,6 +701,9 @@
         hint.textContent = 'As solicitações dos clientes são enviadas para este WhatsApp. Estes dados ficam salvos apenas neste navegador.';
       }
     }
+
+    const aviso = $('#aviso-whatsapp');
+    if (aviso && !isExample) aviso.hidden = true;
 
     const directCard = $('#direct-wa-card');
     const directLink = $('#direct-wa-link');
@@ -929,6 +933,17 @@
           result.firstInvalid.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
           try { result.firstInvalid.focus({ preventScroll: true }); } catch (error) { result.firstInvalid.focus(); }
         }
+        return;
+      }
+
+      /* Nunca envia pedidos para o número de exemplo. */
+      if (getEffectiveConfig().phoneSource === 'padrao') {
+        const aviso = $('#aviso-whatsapp');
+        if (aviso) {
+          aviso.hidden = false;
+          aviso.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+        }
+        toast('Envio bloqueado: o WhatsApp do prestador ainda não foi configurado.', 'error');
         return;
       }
 
@@ -1363,6 +1378,24 @@
         wlUrlBase.value = window.location.origin;
       }
     }
+  }
+
+  /** Recarrega o gerador com a configuração atual e descarta o link e o QR Code antigos. */
+  function resetWLGenerator() {
+    ['#wl-empresa', '#wl-whatsapp', '#wl-generated-url'].forEach((selector) => {
+      const input = $(selector);
+      if (input) input.value = '';
+    });
+    const result = $('#wl-result');
+    if (result) result.hidden = true;
+    const qrContainer = $('#wl-qr-container');
+    if (qrContainer) qrContainer.hidden = true;
+    const qrElement = $('#wl-qrcode');
+    if (qrElement) qrElement.innerHTML = '';
+    const testLink = $('#btn-wl-test');
+    if (testLink) testLink.href = '#';
+    state.qrcode = null;
+    updateWLGeneratorDefaults();
   }
 
   function generateWL() {

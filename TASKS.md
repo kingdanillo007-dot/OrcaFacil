@@ -2,7 +2,7 @@
 
 > **Status geral:** v1 completa, funcional e com correções da auditoria aplicadas (white-label por URL, validação de telefone e proteção contra surrogates Unicode).
 > **Implementação:** `index.html`, `css/style.css`, `js/app.js` (o painel é uma view `#painel` dentro de `index.html`). Regras de colaboração em `AGENTS.md`.
-> **Última atualização:** 2026-12-27 — OpenCode.
+> **Última atualização:** 2026-12-31 — Claude.
 
 ## Fase 1: Setup e Estrutura Base
 - [x] Criar estrutura de pastas conforme PLAN.md.
@@ -64,6 +64,12 @@
 - [x] Testado em Chromium headless (Playwright/desktop 1366px e mobile 390px): 287 checagens sem falhas, sem overflow horizontal e sem erros no console (URL/white-label, precedência, URL inválida/XSS, validação e máscara de telefone, surrogates em campos e LocalStorage, painel, filtros, status, exclusão, CSV/JSON, importação, sincronização entre abas).
 - [x] Finalizada a implementação do "Gerador de Link White-Label e QR Code" na aba do prestador (copiar link, testar link e baixar QR Code em PNG).
 - [ ] Observação: o número padrão `5511999999999` é placeholder de exemplo e é usado como fallback sem passar pela validação estrita; em produção, personalize via URL ou painel.
+
+## Ajustes de produção (2026-12-31 — Claude)
+- [x] Envio do formulário bloqueado, com aviso, enquanto o WhatsApp for o número de exemplo (nada é salvo no histórico nem aberto no `wa.me`).
+- [x] Salvar a configuração do prestador recarrega o Gerador de Link & QR Code e descarta o link e o QR Code antigos.
+- [x] Meta tags Open Graph no `index.html` (texto estático: a prévia mostra o nome padrão, mesmo em links com `?empresa=`).
+- [ ] Testar os três ajustes no navegador (não testados após a edição).
 
 ## Próximos passos sugeridos (não incluídos na v1)
 - [ ] Upload de fotos com preview (e, se houver backend, envio junto com a solicitação).

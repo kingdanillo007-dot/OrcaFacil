@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OrçaFácil Serviços — Peça seu orçamento direto no WhatsApp</title>
   <meta name="description" content="Peça seu orçamento de serviços em menos de 1 minuto. Preencha o formulário e envie direto para o WhatsApp do profissional — sem cadastro e sem complicação." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="OrçaFácil Serviços — Peça seu orçamento direto no WhatsApp" />
+  <meta property="og:description" content="Peça seu orçamento de serviços em menos de 1 minuto e envie direto para o WhatsApp do profissional, sem cadastro." />
   <meta name="theme-color" content="#059669" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M36 10 19 36h11l-3 18 18-27H33z' fill='white'/%3E%3C/svg%3E" />
 
@@ -434,6 +438,10 @@
               <p id="dica-descricao" class="text-xs text-slate-500">Mínimo de 10 caracteres. Evite incluir dados sensíveis como documentos ou senhas.</p>
               <p class="field-error" id="erro-descricao" role="alert" hidden></p>
             </div>
+
+            <p id="aviso-whatsapp" class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900" role="alert" hidden>
+              O envio ainda não está disponível porque o WhatsApp do profissional não foi configurado. Se você é o prestador, configure o número no <a href="#painel" class="font-bold underline">painel do prestador</a> ou divulgue seu link personalizado (<code>?w=NUMERO</code>). Se você é cliente, peça ao profissional o link correto.
+            </p>
 
             <button type="submit" id="btn-submit" class="btn btn-whatsapp btn-lg w-full">
               <i data-lucide="send" class="h-5 w-5"></i> Enviar solicitação pelo WhatsApp
